@@ -1,0 +1,93 @@
+<Window x:Class="LogiGroupPTZ.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings"
+        Width="290" SizeToContent="Height"
+        ResizeMode="NoResize"
+        Foreground="{DynamicResource AppTextBrush}"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <Style x:Key="CompactBoxStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="5,2"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="MinHeight" Value="24"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource AppTextBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource AppInputBgBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="2,0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="12">
+        <Grid Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="Refresh cams" Padding="8,4" Click="RefreshCameras_Click"/>
+            <ComboBox x:Name="ThemeCombo" Grid.Column="2" Padding="6,4">
+                <ComboBoxItem Content="System"/>
+                <ComboBoxItem Content="Light"/>
+                <ComboBoxItem Content="Dark"/>
+            </ComboBox>
+        </Grid>
+
+        <CheckBox x:Name="HomeStartupCheck" Content="Home camera on startup" Margin="0,0,0,5"/>
+        <CheckBox x:Name="StartupDefaultCheck" Content="Load default preset on startup" Margin="0,0,0,5"/>
+        <CheckBox x:Name="ConnectDefaultCheck" Content="Load default on camera switch" Margin="0,0,0,5"/>
+        <CheckBox x:Name="MinTrayCheck" Content="Minimize to tray" Margin="0,0,0,5"/>
+        <CheckBox x:Name="CloseTrayCheck" Content="Close button hides to tray" Margin="0,0,0,5"/>
+        <CheckBox x:Name="ShowAllCamsCheck" Content="Show all UVC webcams" Margin="0,0,0,5"/>
+        <CheckBox x:Name="UseXuCheck" Content="Use stepped XU mode" Margin="0,0,0,10"/>
+
+        <Grid Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Tap / Fine pulse (ms):" VerticalAlignment="Center"/>
+            <TextBox x:Name="PulseMsBox" Grid.Column="1" Style="{StaticResource CompactBoxStyle}"/>
+            <TextBox x:Name="FinePulseMsBox" Grid.Column="3" Style="{StaticResource CompactBoxStyle}"/>
+        </Grid>
+
+        <Grid Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="XU step (Pan / Tilt):" VerticalAlignment="Center"/>
+            <TextBox x:Name="PanStepBox" Grid.Column="1" Style="{StaticResource CompactBoxStyle}"/>
+            <TextBox x:Name="TiltStepBox" Grid.Column="3" Style="{StaticResource CompactBoxStyle}"/>
+        </Grid>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="Cancel" Padding="6,5"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" IsCancel="True"/>
+            <Button Grid.Column="2" Content="Save" Padding="6,5"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" IsDefault="True" Click="Save_Click"/>
+        </Grid>
+    </StackPanel>
+</Window>

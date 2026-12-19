@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+publish-net/
+release/
+.vs/
+*.user
+*.tmp
+config.json
+app.ico
